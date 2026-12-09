@@ -16,6 +16,7 @@ Ortam değişkenleri:
   STATE_FILE   (opsiyonel) varsayılan data/state.json
   DRY_RUN=1    bildirim göndermez, sadece ekrana yazar
 """
+import datetime as dt
 import json
 import os
 import re
@@ -60,7 +61,8 @@ CHAIN_EXCLUDE = re.compile(
     r"marktkauf|nahkauf|spar|combi|famila|v-markt|e center|e-center|"
     r"rossmann|dm|budni|denns|alnatura|bio company|basic|mix markt|"
     r"tankstelle|aral|shell|esso|total|jet|avia|asia|vietnam|thai|china|"
-    r"polski|polska|russ|getränke|getraenke|bio)\b",
+    r"polski|polska|russ|getränke|getraenke|bio|seoul|korea|korean|japan|india|indisch|"
+    r"bangla|sri lanka|tamil|afro|africa|afrika|polimpex|ukrain)\b",
     re.I,
 )
 
@@ -135,6 +137,72 @@ def save_state(shops):
         json.dump(shops, f, ensure_ascii=False, indent=0, sort_keys=True)
 
 
+def carry_first_seen(old, new):
+    """Her market için ilk görüldüğü tarihi saklar (sayfadaki 'yeni' etiketi için)."""
+    today = dt.date.today().isoformat()
+    for key, s in new.items():
+        if old is None:
+            s["first_seen"] = ""
+        elif key in old:
+            s["first_seen"] = old[key].get("first_seen", "")
+        else:
+            s["first_seen"] = today
+
+
+PAGE_FILE = os.environ.get("PAGE_FILE", "docs/index.html")
+PAGE_TEMPLATE = r"""<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Türk/Arap Marketler – Almanya</title>
+<style>
+body{font-family:-apple-system,system-ui,sans-serif;margin:0;background:#f6f6f4;color:#222}
+header{position:sticky;top:0;background:#fff;padding:12px 14px;border-bottom:1px solid #ddd}
+h1{font-size:18px;margin:0 0 4px}.sub{font-size:13px;color:#666;margin-bottom:8px}
+input{width:100%;box-sizing:border-box;font-size:16px;padding:10px;border:1px solid #ccc;border-radius:8px}
+label{font-size:14px;display:inline-block;margin-top:8px}
+ul{list-style:none;margin:0;padding:0}
+li{background:#fff;margin:8px 10px;padding:10px 12px;border-radius:8px;border:1px solid #e3e3e3}
+li a{color:#1a5fb4;text-decoration:none;font-weight:600}
+.addr{font-size:13px;color:#555;margin-top:2px}.type{font-size:12px;color:#888}
+.new{background:#e01b24;color:#fff;font-size:11px;padding:1px 6px;border-radius:9px;margin-left:6px}
+#more{display:block;margin:12px auto 24px;padding:10px 18px;font-size:15px}
+</style></head><body>
+<header><h1>Türk/Arap Marketler – Almanya</h1>
+<div class="sub">__COUNT__ market · son güncelleme __DATE__ · kaynak: OpenStreetMap</div>
+<input id="q" placeholder="Ara: isim, şehir, posta kodu, sokak..." autocomplete="off">
+<label><input type="checkbox" id="onlynew" style="width:auto"> Sadece son 30 günde eklenenler</label>
+<div class="sub" id="cnt"></div></header>
+<ul id="list"></ul><button id="more">Daha fazla göster</button>
+<script>
+const D=__DATA__;const TYPES={supermarket:"Süpermarket",convenience:"Bakkal / Market",greengrocer:"Manav",butcher:"Kasap",deli:"Şarküteri",food:"Gıda",grocery:"Bakkal",general:"Genel",spices:"Baharatçı"};
+const cutoff=new Date(Date.now()-30*864e5).toISOString().slice(0,10);
+const norm=t=>t.toLocaleLowerCase("tr").normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/ı/g,"i");
+D.forEach(r=>r.k=norm(r[0]+" "+r[1]));D.sort((a,b)=>(b[5]||"").localeCompare(a[5]||"")||a[0].localeCompare(b[0],"tr"));
+let shown=0,res=[];const L=document.getElementById("list"),q=document.getElementById("q"),nw=document.getElementById("onlynew");
+function esc(t){return t.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]))}
+function link(r){return "https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(r[0])+"%20"+r[2]+","+r[3]}
+function render(n){const part=res.slice(shown,shown+n);L.insertAdjacentHTML("beforeend",part.map(r=>
+ `<li><a href="${link(r)}" target="_blank">${esc(r[0])}</a>${r[5]&&r[5]>=cutoff?'<span class="new">YENİ</span>':""}
+ <div class="addr">${esc(r[1]||"Adres girilmemiş")}</div><div class="type">${TYPES[r[4]]||r[4]}${r[5]?" · eklendi "+r[5]:""}</div></li>`).join(""));
+ shown+=part.length;document.getElementById("more").style.display=shown<res.length?"block":"none"}
+function run(){const t=norm(q.value.trim()).split(/\s+/).filter(Boolean);res=D.filter(r=>(!nw.checked||(r[5]&&r[5]>=cutoff))&&t.every(w=>r.k.includes(w)));
+ L.innerHTML="";shown=0;document.getElementById("cnt").textContent=res.length+" sonuç";render(100)}
+q.oninput=run;nw.onchange=run;document.getElementById("more").onclick=()=>render(200);run();
+</script></body></html>"""
+
+
+def write_page(shops):
+    rows = [[s["name"], s["address"], s["lat"], s["lon"], s["shop"], s.get("first_seen", "")]
+            for s in shops.values() if s.get("lat") is not None]
+    data = json.dumps(rows, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+    page = (PAGE_TEMPLATE.replace("__COUNT__", f"{len(rows):,}".replace(",", "."))
+            .replace("__DATE__", dt.date.today().strftime("%d.%m.%Y"))
+            .replace("__DATA__", data))
+    os.makedirs(os.path.dirname(PAGE_FILE) or ".", exist_ok=True)
+    with open(PAGE_FILE, "w", encoding="utf-8") as f:
+        f.write(page)
+
+
 def diff(old, new):
     events = []
     for key, s in sorted(new.items()):
@@ -199,6 +267,8 @@ def main():
         sys.exit("Şüpheli derecede az sonuç, durum kaydedilmedi (veri dosyası bozuk olabilir).")
 
     old = load_state()
+    carry_first_seen(old, shops)
+    write_page(shops)
     if old is None:
         save_state(shops)
         notify("Market Alarm kuruldu",
