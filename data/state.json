@@ -4904,6 +4904,15 @@
 "shop": "supermarket",
 "url": "https://www.openstreetmap.org/node/14458619186"
 },
+"n14476976026": {
+"address": "Straubinger Straße",
+"first_seen": "2026-12-11",
+"lat": 48.679165,
+"lon": 12.68851,
+"name": "Makro Market",
+"shop": "convenience",
+"url": "https://www.openstreetmap.org/node/14476976026"
+},
 "n1452659685": {
 "address": "Kurze Straße 3, 37073 Göttingen",
 "first_seen": "",
