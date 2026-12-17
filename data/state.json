@@ -1232,15 +1232,6 @@
 "shop": "supermarket",
 "url": "https://www.openstreetmap.org/node/11331668505"
 },
-"n11336192565": {
-"address": "Weitengasse 4, 78183 Hüfingen",
-"first_seen": "",
-"lat": 47.927703,
-"lon": 8.489267,
-"name": "H&I Internationaler Supermarkt",
-"shop": "supermarket",
-"url": "https://www.openstreetmap.org/node/11336192565"
-},
 "n11340757238": {
 "address": "Lohtorstraße 19, 74072 Heilbronn",
 "first_seen": "",
@@ -1411,15 +1402,6 @@
 "name": "LuLu market",
 "shop": "supermarket",
 "url": "https://www.openstreetmap.org/node/11482405534"
-},
-"n11494954709": {
-"address": "Löhrstraße 89 A, 56068 Koblenz",
-"first_seen": "",
-"lat": 50.356676,
-"lon": 7.591736,
-"name": "Naturkreis",
-"shop": "supermarket",
-"url": "https://www.openstreetmap.org/node/11494954709"
 },
 "n11545627994": {
 "address": "",
@@ -4913,6 +4895,24 @@
 "shop": "convenience",
 "url": "https://www.openstreetmap.org/node/14476976026"
 },
+"n14493690787": {
+"address": "Brückenstraße 20a, 42799 Leichlingen",
+"first_seen": "2026-12-17",
+"lat": 51.104382,
+"lon": 7.012264,
+"name": "Farket",
+"shop": "butcher",
+"url": "https://www.openstreetmap.org/node/14493690787"
+},
+"n14496470759": {
+"address": "",
+"first_seen": "2026-12-17",
+"lat": 51.664145,
+"lon": 7.636192,
+"name": "Ayob Market",
+"shop": "convenience",
+"url": "https://www.openstreetmap.org/node/14496470759"
+},
 "n1452659685": {
 "address": "Kurze Straße 3, 37073 Göttingen",
 "first_seen": "",
@@ -5839,15 +5839,6 @@
 "name": "Naturkost in Mürscht – Blauer Storch",
 "shop": "convenience",
 "url": "https://www.openstreetmap.org/node/1936529973"
-},
-"n1938182724": {
-"address": "",
-"first_seen": "",
-"lat": 51.409161,
-"lon": 6.716364,
-"name": "Metzgerei Kasap Usta",
-"shop": "butcher",
-"url": "https://www.openstreetmap.org/node/1938182724"
 },
 "n1940086998": {
 "address": "Obermünsterstraße 9a, 93047 Regensburg",
@@ -7180,15 +7171,6 @@
 "name": "CeylanMarket",
 "shop": "supermarket",
 "url": "https://www.openstreetmap.org/node/2684069317"
-},
-"n269401794": {
-"address": "Euskirchener Straße 52, 53121 Bonn",
-"first_seen": "",
-"lat": 50.724151,
-"lon": 7.066479,
-"name": "Kaufsaray Megamarkt",
-"shop": "supermarket",
-"url": "https://www.openstreetmap.org/node/269401794"
 },
 "n269786786": {
 "address": "Karl-Heine-Straße 77, 04229 Leipzig",
@@ -8836,15 +8818,6 @@
 "name": "Aksiyon Markt",
 "shop": "convenience",
 "url": "https://www.openstreetmap.org/node/3653108227"
-},
-"n3659291422": {
-"address": "",
-"first_seen": "",
-"lat": 48.626238,
-"lon": 9.336346,
-"name": "Feinkost Al Shami",
-"shop": "convenience",
-"url": "https://www.openstreetmap.org/node/3659291422"
 },
 "n3659342665": {
 "address": "",
@@ -15172,6 +15145,15 @@
 "name": "Cham Markt",
 "shop": "supermarket",
 "url": "https://www.openstreetmap.org/node/8428370064"
+},
+"n8428370065": {
+"address": "",
+"first_seen": "2026-12-17",
+"lat": 51.410609,
+"lon": 6.71887,
+"name": "Linda Market",
+"shop": "convenience",
+"url": "https://www.openstreetmap.org/node/8428370065"
 },
 "n844601887": {
 "address": "",
