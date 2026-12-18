@@ -10457,6 +10457,15 @@
 "shop": "convenience",
 "url": "https://www.openstreetmap.org/node/4582919923"
 },
+"n4585971921": {
+"address": "Sandstraße 20, 57072 Siegen",
+"first_seen": "2026-12-18",
+"lat": 50.875701,
+"lon": 8.021213,
+"name": "Afghan Markt",
+"shop": "convenience",
+"url": "https://www.openstreetmap.org/node/4585971921"
+},
 "n4594568793": {
 "address": "Lange Straße 42, 49661 Cloppenburg",
 "first_seen": "",
@@ -16919,6 +16928,15 @@
 "shop": "convenience",
 "url": "https://www.openstreetmap.org/node/9858932361"
 },
+"n9864495544": {
+"address": "",
+"first_seen": "2026-12-18",
+"lat": 53.525922,
+"lon": 8.601399,
+"name": "Asya Market",
+"shop": "supermarket",
+"url": "https://www.openstreetmap.org/node/9864495544"
+},
 "n9872824349": {
 "address": "",
 "first_seen": "",
@@ -18628,6 +18646,15 @@
 "name": "Istanbul Bazar",
 "shop": "convenience",
 "url": "https://www.openstreetmap.org/way/94231772"
+},
+"w958147233": {
+"address": "Berliner Straße 5;7, 30952 Ronnenberg",
+"first_seen": "2026-12-18",
+"lat": 52.345599,
+"lon": 9.669532,
+"name": "Wurst-Basar",
+"shop": "butcher",
+"url": "https://www.openstreetmap.org/way/958147233"
 },
 "w98896396": {
 "address": "Coppistraße 42-44, 04157 Leipzig",
