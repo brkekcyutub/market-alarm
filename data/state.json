@@ -11051,15 +11051,6 @@
 "shop": "food",
 "url": "https://www.openstreetmap.org/node/4970866630"
 },
-"n4970941722": {
-"address": "33818",
-"first_seen": "",
-"lat": 52.012583,
-"lon": 8.700663,
-"name": "Naturkost auf der Höh'",
-"shop": "convenience",
-"url": "https://www.openstreetmap.org/node/4970941722"
-},
 "n4973684193": {
 "address": "",
 "first_seen": "",
@@ -12364,15 +12355,6 @@
 "name": "Naturkostladen Helga Küffner",
 "shop": "greengrocer",
 "url": "https://www.openstreetmap.org/node/5969760529"
-},
-"n597822574": {
-"address": "Laurinweg 15, 85521 Ottobrunn",
-"first_seen": "",
-"lat": 48.064298,
-"lon": 11.663766,
-"name": "Grocery Market",
-"shop": "deli",
-"url": "https://www.openstreetmap.org/node/597822574"
 },
 "n5981239502": {
 "address": "",
@@ -18612,10 +18594,10 @@
 "url": "https://www.openstreetmap.org/way/93244547"
 },
 "w93362599": {
-"address": "Steeler Straße 339-343, 45138 Essen",
+"address": "Steeler Straße 341, 45138 Essen",
 "first_seen": "",
-"lat": 51.446371,
-"lon": 7.050459,
+"lat": 51.446377,
+"lon": 7.050408,
 "name": "Polonia Market",
 "shop": "supermarket",
 "url": "https://www.openstreetmap.org/way/93362599"
