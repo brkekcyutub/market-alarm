@@ -3536,15 +3536,6 @@
 "shop": "supermarket",
 "url": "https://www.openstreetmap.org/node/13270796145"
 },
-"n13271144078": {
-"address": "",
-"first_seen": "",
-"lat": 51.399933,
-"lon": 6.758495,
-"name": "Lienda Market",
-"shop": "convenience",
-"url": "https://www.openstreetmap.org/node/13271144078"
-},
 "n13275222976": {
 "address": "",
 "first_seen": "",
@@ -4117,7 +4108,7 @@
 "first_seen": "",
 "lat": 51.394875,
 "lon": 8.563,
-"name": "akdeniz  market",
+"name": "Akdeniz Frischmarkt",
 "shop": "grocery",
 "url": "https://www.openstreetmap.org/node/13818781001"
 },
