@@ -4904,6 +4904,15 @@
 "shop": "convenience",
 "url": "https://www.openstreetmap.org/node/14496470759"
 },
+"n14521087945": {
+"address": "",
+"first_seen": "2026-12-26",
+"lat": 51.488568,
+"lon": 9.149934,
+"name": "Kaplan",
+"shop": "supermarket",
+"url": "https://www.openstreetmap.org/node/14521087945"
+},
 "n1452659685": {
 "address": "Kurze Straße 3, 37073 Göttingen",
 "first_seen": "",
@@ -15282,12 +15291,12 @@
 "url": "https://www.openstreetmap.org/node/861837755"
 },
 "n8626109342": {
-"address": "",
+"address": "Seelingstraße 16, 14059 Berlin",
 "first_seen": "",
 "lat": 52.515651,
 "lon": 13.293843,
-"name": "Özen Kardeşler",
-"shop": "supermarket",
+"name": "Özen Kardeşler Market",
+"shop": "convenience",
 "url": "https://www.openstreetmap.org/node/8626109342"
 },
 "n863189795": {
