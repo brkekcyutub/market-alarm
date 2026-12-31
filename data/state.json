@@ -4913,6 +4913,15 @@
 "shop": "deli",
 "url": "https://www.openstreetmap.org/node/1452659685"
 },
+"n14534168039": {
+"address": "",
+"first_seen": "2026-12-31",
+"lat": 48.121092,
+"lon": 7.84915,
+"name": "Mediterrano",
+"shop": "convenience",
+"url": "https://www.openstreetmap.org/node/14534168039"
+},
 "n1457898719": {
 "address": "Heinrichsallee 30, 52062 Aachen",
 "first_seen": "",
@@ -14308,6 +14317,15 @@
 "name": "Naturkost die Tomate",
 "shop": "convenience",
 "url": "https://www.openstreetmap.org/node/7603928997"
+},
+"n7606900641": {
+"address": "Rheingoldstraße 12, 47229 Duisburg",
+"first_seen": "2026-12-31",
+"lat": 51.396512,
+"lon": 6.698754,
+"name": "Mehmet Akif Market",
+"shop": "supermarket",
+"url": "https://www.openstreetmap.org/node/7606900641"
 },
 "n7610152041": {
 "address": "",
